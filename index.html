@@ -23,15 +23,15 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/lora-500.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/lora-600i.woff2" crossorigin>
 <style>
-@font-face{font-family:'Lora';font-style:italic;font-weight:500;font-display:swap;src:url(fonts/lora-500i.woff2) format('woff2')}
-@font-face{font-family:'Lora';font-style:italic;font-weight:600;font-display:swap;src:url(fonts/lora-600i.woff2) format('woff2')}
-@font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/lora-500.woff2) format('woff2')}
-@font-face{font-family:'Lora';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/lora-600.woff2) format('woff2')}
-@font-face{font-family:'Lora';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/lora-700.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-400.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/manrope-500.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-600.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-700.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:500;font-display:block;src:url(fonts/lora-500i.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:600;font-display:block;src:url(fonts/lora-600i.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:block;src:url(fonts/lora-500.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:600;font-display:block;src:url(fonts/lora-600.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:700;font-display:block;src:url(fonts/lora-700.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:block;src:url(fonts/manrope-400.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:block;src:url(fonts/manrope-500.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:block;src:url(fonts/manrope-600.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:block;src:url(fonts/manrope-700.woff2) format('woff2')}
 @media(max-width:900px){.nav-wa .tx,.nav-call .tx{display:none}.nav-wa,.nav-call,.burger{display:flex!important;align-items:center;justify-content:center;padding:0!important;gap:0;line-height:0}.nav-wa .wai,.nav-call .pi,.burger .pi{display:block;margin:0!important;vertical-align:baseline}.burger .pi{width:24px;height:24px}.nav-call .pi{width:22px;height:22px}}
 </style>
 <style>
@@ -268,8 +268,8 @@ footer a{color:var(--gold2)}
 .lb button{position:absolute;top:1rem;right:1.3rem;color:#fff;font-size:2.4rem;line-height:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 
-@font-face{font-family:'KKfb';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/kk-a.woff2) format('woff2');unicode-range:U+04B0-04B1}
-@font-face{font-family:'KKfb';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/kk-b.woff2) format('woff2');unicode-range:U+0492-0493,U+049A-049B,U+04A2-04A3,U+04D8-04D9}
+@font-face{font-family:'KKfb';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/kk-a.woff2) format('woff2');unicode-range:U+04B0-04B1}
+@font-face{font-family:'KKfb';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/kk-b.woff2) format('woff2');unicode-range:U+0492-0493,U+049A-049B,U+04A2-04A3,U+04D8-04D9}
 .langbtn{display:flex;flex:none;border:1.5px solid rgba(214,179,110,.75);border-radius:999px;overflow:hidden;margin-right:.7rem}
 .langbtn button{padding:.42rem .8rem;font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.04em;color:#f3ead7;line-height:1;transition:.25s}
 .langbtn button.on{background:var(--gold);color:#231f1a}
@@ -406,7 +406,7 @@ body{overflow-x:clip}
  .intro{padding:3rem 0}
  .intro .wrap{grid-template-columns:1fr;gap:2rem}
 }
-@media(max-width:1600px){.logo .lt{display:none}}
+.logo .lt{display:none!important}
 @media(max-width:1100px){.langbtn button{padding:.42rem .55rem}.nav-wa .tx{display:none}.nav-wa{padding:.55rem}}
 .bar-grid.one{grid-template-columns:minmax(0,720px)}.bar-grid.one h4.bt{justify-content:flex-end}
 .tools{background:rgba(251,247,238,.96)}
@@ -441,7 +441,7 @@ body{overflow-x:clip}
       <div class="hshade"></div>
       <div class="wrap hin">
         <div class="eyebrow" style="color:var(--gold2)">Семейный ресторан · Алматы</div>
-        <div id="open" style="margin-top:1rem;display:inline-flex;gap:.6rem;align-items:center;font-size:1.05rem;font-weight:700;background:rgba(255,255,255,.12);padding:.65rem 1.3rem;border-radius:999px"></div>
+        <div id="open" style="margin-top:1rem;display:inline-flex;gap:.6rem;align-items:center;font-size:1.05rem;font-weight:700;background:rgba(255,255,255,.12);padding:.65rem 1.3rem;border-radius:999px"></div><script>(function(){try{var f=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Almaty",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),g=function(t){return +f.filter(function(x){return x.type===t})[0].value},m=(g("hour")%24)*60+g("minute"),on=m>=750;document.getElementById("open").innerHTML=on?'<span style="width:9px;height:9px;border-radius:50%;background:#5fd38d;box-shadow:0 0 0 4px rgba(95,211,141,.25)"></span>Сейчас открыто · до 00:00':'<span style="width:9px;height:9px;border-radius:50%;background:#e0a14a"></span>Сейчас закрыто · откроемся в 12:30'}catch(e){}})()</script>
         <h1>Место встречи<br><em>Сауле</em></h1>
         <div class="cta">
         <a class="btn btn-gold" href="#menu">Смотреть меню →</a>
