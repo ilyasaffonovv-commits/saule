@@ -435,6 +435,21 @@ body{overflow-x:clip}
  .drawer .langbtn{margin-top:1.6rem}.drawer .langbtn button{padding:.5rem 1rem;font-size:.85rem}
  .drawer small{margin-top:1.1rem;font-size:.88rem}
 }
+/* аккуратные плашки на телефоне (01.12) */
+#open span{background:var(--gold2)!important;box-shadow:0 0 0 3px rgba(214,179,110,.28)!important}
+@media(max-width:900px){
+ #open{font-size:.78rem!important;font-weight:600!important;padding:.36rem .8rem!important;gap:.45rem!important;margin-top:.6rem!important;max-width:max-content;background:rgba(20,14,12,.38)!important;border:1px solid rgba(214,179,110,.35)}
+ #open span{width:7px!important;height:7px!important}
+ nav.top .wrap{gap:.4rem}
+ .langbtn{height:38px;align-items:stretch;border-width:1px}
+ .langbtn button{display:flex;align-items:center;padding:0 .55rem!important;font-size:.68rem!important}
+ .hero .hin .cta{display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:270px;gap:.55rem}
+ .hero .hin .btn{width:100%!important;max-width:none!important;min-height:44px;padding:.6rem 1rem!important;font-size:.86rem!important;justify-content:center}
+ .intro .badges{grid-template-columns:1fr 1fr;align-items:end;gap:1rem}
+ .intro .badges div{display:flex;flex-direction:column;justify-content:flex-end}
+ .intro .badges b{font-size:1.4rem!important;line-height:1.1}
+ .intro .badges span{margin-top:.3rem}
+}
 </style>
 </head>
 <body>
