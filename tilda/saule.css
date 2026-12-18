@@ -1,13 +1,13 @@
 
-@font-face{font-family:'Lora';font-style:italic;font-weight:500;font-display:block;src:url(https://ilyasaffonovv-commits.github.io/saule/fonts/lora-500i.woff2) format('woff2')}
-@font-face{font-family:'Lora';font-style:italic;font-weight:600;font-display:block;src:url(https://ilyasaffonovv-commits.github.io/saule/fonts/lora-600i.woff2) format('woff2')}
-@font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:block;src:url(https://ilyasaffonovv-commits.github.io/saule/fonts/lora-500.woff2) format('woff2')}
-@font-face{font-family:'Lora';font-style:normal;font-weight:600;font-display:block;src:url(https://ilyasaffonovv-commits.github.io/saule/fonts/lora-600.woff2) format('woff2')}
-@font-face{font-family:'Lora';font-style:normal;font-weight:700;font-display:block;src:url(https://ilyasaffonovv-commits.github.io/saule/fonts/lora-700.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:block;src:url(https://ilyasaffonovv-commits.github.io/saule/fonts/manrope-400.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:block;src:url(https://ilyasaffonovv-commits.github.io/saule/fonts/manrope-500.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:block;src:url(https://ilyasaffonovv-commits.github.io/saule/fonts/manrope-600.woff2) format('woff2')}
-@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:block;src:url(https://ilyasaffonovv-commits.github.io/saule/fonts/manrope-700.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:500;font-display:block;src:url(https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@9edb3da70f370967b087f4de09315396ef638ecd/fonts/lora-500i.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:600;font-display:block;src:url(https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@9edb3da70f370967b087f4de09315396ef638ecd/fonts/lora-600i.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:500;font-display:block;src:url(https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@9edb3da70f370967b087f4de09315396ef638ecd/fonts/lora-500.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:600;font-display:block;src:url(https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@9edb3da70f370967b087f4de09315396ef638ecd/fonts/lora-600.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:700;font-display:block;src:url(https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@9edb3da70f370967b087f4de09315396ef638ecd/fonts/lora-700.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:block;src:url(https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@9edb3da70f370967b087f4de09315396ef638ecd/fonts/manrope-400.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:block;src:url(https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@9edb3da70f370967b087f4de09315396ef638ecd/fonts/manrope-500.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:block;src:url(https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@9edb3da70f370967b087f4de09315396ef638ecd/fonts/manrope-600.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:block;src:url(https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@9edb3da70f370967b087f4de09315396ef638ecd/fonts/manrope-700.woff2) format('woff2')}
 @media(max-width:900px){.nav-wa .tx,.nav-call .tx{display:none}.nav-wa,.nav-call,.burger{display:flex!important;align-items:center;justify-content:center;padding:0!important;gap:0;line-height:0}.nav-wa .wai,.nav-call .pi,.burger .pi{display:block;margin:0!important;vertical-align:baseline}.burger .pi{width:24px;height:24px}.nav-call .pi{width:22px;height:22px}}
 
 
@@ -250,8 +250,8 @@ footer a{color:var(--gold2)}
 .lb button.lbp{left:1.1rem}.lb button.lbx{right:1.1rem;left:auto}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 
-@font-face{font-family:'KKfb';font-style:normal;font-weight:100 900;font-display:block;src:url(https://ilyasaffonovv-commits.github.io/saule/fonts/kk-a.woff2) format('woff2');unicode-range:U+04B0-04B1}
-@font-face{font-family:'KKfb';font-style:normal;font-weight:100 900;font-display:block;src:url(https://ilyasaffonovv-commits.github.io/saule/fonts/kk-b.woff2) format('woff2');unicode-range:U+0492-0493,U+049A-049B,U+04A2-04A3,U+04D8-04D9}
+@font-face{font-family:'KKfb';font-style:normal;font-weight:100 900;font-display:block;src:url(https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@9edb3da70f370967b087f4de09315396ef638ecd/fonts/kk-a.woff2) format('woff2');unicode-range:U+04B0-04B1}
+@font-face{font-family:'KKfb';font-style:normal;font-weight:100 900;font-display:block;src:url(https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@9edb3da70f370967b087f4de09315396ef638ecd/fonts/kk-b.woff2) format('woff2');unicode-range:U+0492-0493,U+049A-049B,U+04A2-04A3,U+04D8-04D9}
 .langbtn{display:flex;flex:none;border:1.5px solid rgba(214,179,110,.75);border-radius:999px;overflow:hidden;margin-right:.7rem}
 .langbtn button{padding:.42rem .8rem;font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.04em;color:#f3ead7;line-height:1;transition:.25s}
 .langbtn button.on{background:var(--gold);color:#231f1a}

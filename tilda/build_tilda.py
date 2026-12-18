@@ -3,25 +3,35 @@
 
 Тильда не принимает готовый сайт, поэтому:
 - стили и скрипт лежат отдельными файлами тут (saule.css, saule.js) и грузятся с GitHub Pages;
+- картинки, логотипы и шрифты отдаёт jsDelivr (тот же репозиторий, закреплённый коммит): GitHub у части
+  казахстанских провайдеров отдаёт 6-25 КБ/с, jsDelivr в разы быстрее;
 - разметка режется на три куска (block1..3.html), каждый вставляется в свой блок T123 «HTML-код»;
 - все пути к картинкам, PDF, логотипам и шрифтам становятся полными адресами.
 
-Запуск:  python tilda/build_tilda.py   (из корня репозитория)
+Запуск:  python tilda/build_tilda.py <номер версии>   (из корня репозитория)
+Сначала закоммитить и запушить новые картинки: сборка берёт номер последнего коммита, где менялись img, logo, fonts.
 После запуска: закоммитить и запушить tilda/, затем вставить block1..3.html в Тильду (если менялась разметка).
 Если менялись только стили или скрипт, в Тильде достаточно поднять номер ?v= в block1 и block3.
 """
-import io, os, re, sys
+import io, os, re, subprocess, sys
 
 BASE = 'https://ilyasaffonovv-commits.github.io/saule/'
 VER = sys.argv[1] if len(sys.argv) > 1 else '1'
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
+def git(*a):
+    return subprocess.check_output(('git', '-c', 'safe.directory=*') + a, cwd=ROOT).decode('utf-8', 'replace').strip()
+assert not git('status', '--porcelain', '--', 'img', 'logo', 'fonts'), 'сначала закоммить и запушь изменения в img, logo, fonts'
+REF = git('log', '-1', '--format=%H', '--', 'img', 'logo', 'fonts')
+assert re.fullmatch(r'[0-9a-f]{40}', REF), REF
+CDN = 'https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@%s/' % REF
+
 s = io.open(os.path.join(ROOT, 'index.html'), encoding='utf-8', newline='').read().replace('\r\n', '\n')
 
 # --- стили ---
 css = '\n'.join(m.group(1) for m in re.finditer(r'<style[^>]*>(.*?)</style>', s, re.S))
-css, n_font = re.subn(r'url\((["\']?)fonts/', lambda m: 'url(' + m.group(1) + BASE + 'fonts/', css)
+css, n_font = re.subn(r'url\((["\']?)fonts/', lambda m: 'url(' + m.group(1) + CDN + 'fonts/', css)
 # Базовые стили Тильды (tilda-grid) нашим не мешают: наши правила идут позже и сильнее.
 css_guard = ''
 
@@ -30,16 +40,16 @@ scripts = list(re.finditer(r'<script([^>]*)>(.*?)</script>', s, re.S))
 s_early, s_ld, s_open, s_main = scripts[0], scripts[1], scripts[2], scripts[3]
 assert 'ld+json' in s_ld.group(1) and len(s_main.group(2)) > 50000, 'структура index.html изменилась'
 js = s_main.group(2)
-js, n1 = re.subn(r'"img/(t/)?\$\{', lambda m: '"${B}img/' + (m.group(1) or '') + '${', js)
-js, n2 = re.subn(r"'img/'\+", "B+'img/'+", js)
-assert n1 == 3 and n2 == 4, ('ожидались 3 и 4 замены путей в скрипте, вышло', n1, n2)
-js = "const B='" + BASE + "';\n" + js
+# В index.html все пути к фото идут через B (пусто), IM и IT. Тут B становится адресом CDN.
+assert js.count("const B='';") == 1 and not re.search(r'''="img/|(?<!B\+)'img/'\+''', js), 'пути к фото в скрипте изменились'
+js = js.replace("const B='';", "const B='" + CDN + "';")
+n1 = len(re.findall(r'\bI[MT]\b|B\+', js))
 
 # --- разметка ---
 b0 = s.index('<body')
 b0 = s.index('>', b0) + 1
 body = s[b0:s_main.start()]
-body, n_attr = re.subn(r'((?:src|href)=")((?:img|pdf|logo)/)', lambda m: m.group(1) + BASE + m.group(2), body)
+body, n_attr = re.subn(r'((?:src|href)=")((?:img|pdf|logo)/)', lambda m: m.group(1) + (BASE if m.group(2) == 'pdf/' else CDN) + m.group(2), body)
 assert not re.search(r'(?:src|href|srcset|poster)="(?:img|pdf|logo|fonts)/', body)
 
 i_menu = body.index('<section class="menu" id="menu">')
@@ -71,7 +81,7 @@ w('saule.css', css + '\n' + css_guard)
 w('saule.js', js)
 for i, b in enumerate(blocks, 1):
     w('block%d.html' % i, b)
-print('пути: шрифты', n_font, '| разметка', n_attr, '| скрипт', n1 + n2)
+print('пути: шрифты', n_font, '| разметка', n_attr, '| скрипт', n1, '| CDN', REF[:7])
 
 # --- локальная проверка: страница, собранная как на Тильде ---
 rec = ('<div id="rec%d" class="r t-rec" style=" " data-record-type="131">\n<!-- T123 -->\n<div class="t123">'

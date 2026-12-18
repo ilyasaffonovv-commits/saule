@@ -1,6 +1,10 @@
-const B='https://ilyasaffonovv-commits.github.io/saule/';
 
 if("scrollRestoration" in history)history.scrollRestoration="manual";if(!location.hash)window.scrollTo(0,0);
+/* фото: B подставляет сборка под Тильду (быстрый CDN вместо GitHub), на телефоне берём облегчённые версии из img/m */
+const B='https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@9edb3da70f370967b087f4de09315396ef638ecd/';const GH='https://ilyasaffonovv-commits.github.io/saule/';
+const IM=B+'img/'+(matchMedia('(max-width:700px)').matches?'m/':''),IT=B+'img/t/';
+document.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src')||'',m=s.match(/^(?:https:\/\/(?:ilyasaffonovv-commits\.github\.io\/saule|cdn\.jsdelivr\.net\/gh\/ilyasaffonovv-commits\/saule@\w+)\/)?(img\/|logo\/)(.+)$/);if(!m||/^[tm]\//.test(m[2]))return;const u=m[1]==='img/'&&/\.webp$/.test(m[2])?IM+m[2]:B+m[1]+m[2];if(u!==s)i.src=u});
+if(B)addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.src.indexOf(B)===0&&!i.dataset.fb){i.dataset.fb=1;i.src=GH+i.src.slice(B.length)}},true);
 const PR=v=>typeof v==='string'?v:P(v);
 const P=n=>n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₸';
 /* ---------- ДАННЫЕ МЕНЮ ---------- */
@@ -122,7 +126,7 @@ const drawTabs=()=>{const T=TABS();if(!T.some(t=>t.id===cur))cur=T[0].id;$('#tab
 function lists(items){return `<div class="list">${items.map(row).join('')}</div>`}
 function row(it){
   const [n0,d0,p,img,nw]=it;const V=Array.isArray(p);const n=tr(n0),d=tr(d0);
-  const th=img?`<div class="thumb" data-img="${img}" data-t="${esc(n)}" data-s="${V?tr('от')+' '+P(Math.min(...p.map(x=>x[1]))):P(p)}"><img src="${B}img/t/${img}.webp" alt="${esc(n)}" loading="lazy"></div>`:'';
+  const th=img?`<div class="thumb" data-img="${img}" data-t="${esc(n)}" data-s="${V?tr('от')+' '+P(Math.min(...p.map(x=>x[1]))):P(p)}"><img src="${IT}${img}.webp" alt="${esc(n)}" loading="lazy"></div>`:'';
   return `<div class="row${img?'':' noph'}">${th}<div class="nm"><h4>${n}${nw?`<span class="new">${tr('НОВИНКА')}</span>`:''}</h4>${d?`<div class="ds">${d}</div>`:''}${V?`<div class="vars">${p.map(x=>`<div class="var"><span>${tr(x[0])}</span><b>${P(x[1])}</b></div>`).join('')}</div>`:`<div class="pr">${P(p)}</div>`}</div></div>`;
 }
 function barRows(b){return `<div class="list bar">${b.rows.map(r=>{const pr=r.slice(2).map((x,i)=>x?`<span><small>${tr(b.cols[i])}</small> ${P(x)}</span>`:'').filter(Boolean).join('');return `<div class="row"><div class="nm"><h4>${tr(r[0])}</h4>${r[1]?`<div class="ds">${tr(r[1])}</div>`:''}<div class="pr">${pr}</div></div></div>`}).join('')}</div>`}
@@ -141,7 +145,7 @@ function render(){
     $('#menuOut').innerHTML=h||`<div class="empty">${tr('Ничего не нашли — попробуйте другое слово')}</div>`;return;
   }
   if(MODE==='bar'){h=BAR.map((b,i)=>`<h3 class="cat-title" id="c-bar${i}">${tr(b.t)}</h3>${barRows(b)}`).join('')}
-  else{const nw=NEWS();if(nw.length)h+=`<h3 class="cat-title" id="c-new">${tr('Новинки')}</h3>${lists(nw)}`;MENU.forEach(c=>{h+=`<h3 class="cat-title" id="c-${c.id}">${tr(c.t)}</h3>${c.note?`<div class="cat-note">${tr(c.note)}</div>`:''}${c.banner?`<div class="cat-banner"><img src="${B}img/${c.banner}.webp" alt="${tr('Шашлыки на углях')}" loading="lazy"></div>`:''}${lists(c.items)}`})}
+  else{const nw=NEWS();if(nw.length)h+=`<h3 class="cat-title" id="c-new">${tr('Новинки')}</h3>${lists(nw)}`;MENU.forEach(c=>{h+=`<h3 class="cat-title" id="c-${c.id}">${tr(c.t)}</h3>${c.note?`<div class="cat-note">${tr(c.note)}</div>`:''}${c.banner?`<div class="cat-banner"><img src="${IM}${c.banner}.webp" alt="${tr('Шашлыки на углях')}" loading="lazy"></div>`:''}${lists(c.items)}`})}
   $('#menuOut').innerHTML=h;spy();
 }
 function setMode(m,scroll){MODE=m==='bar'?'bar':'main';cur=null;$('#q').value='';
@@ -163,12 +167,12 @@ const DIM={"b_brusketty":[1200,799],"b_kanape":[1200,799],"b_kazan":[1200,799],"
 
 /* lightbox */
 const lb=$('#lb'),lbP=$('#lbPrev'),lbN=$('#lbNext');let lbList=null,lbIdx=0,lbTitle='';
-const showLb=()=>{if(!lbList)return;lb.querySelector('img').src=B+'img/'+lbList[lbIdx]+'.webp';lb.querySelector('.cap').innerHTML=esc(lbTitle)+(lbList.length>1?`<small>${lbIdx+1} / ${lbList.length}</small>`:'');const m=lbList.length>1;lbP.hidden=!m;lbN.hidden=!m};
+const showLb=()=>{if(!lbList)return;lb.querySelector('img').src=IM+lbList[lbIdx]+'.webp';lb.querySelector('.cap').innerHTML=esc(lbTitle)+(lbList.length>1?`<small>${lbIdx+1} / ${lbList.length}</small>`:'');const m=lbList.length>1;lbP.hidden=!m;lbN.hidden=!m};
 lbP.onclick=e=>{e.stopPropagation();if(lbList){lbIdx=(lbIdx-1+lbList.length)%lbList.length;showLb()}};
 lbN.onclick=e=>{e.stopPropagation();if(lbList){lbIdx=(lbIdx+1)%lbList.length;showLb()}};
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-img]');
-  if(t){lbList=null;lbP.hidden=true;lbN.hidden=true;lb.querySelector('img').src=B+'img/'+t.dataset.img+'.webp';lb.querySelector('.cap').innerHTML=esc(t.dataset.t||'')+(t.dataset.s?`<small>${t.dataset.s}</small>`:'');lb.classList.add('on');return}
+  if(t){lbList=null;lbP.hidden=true;lbN.hidden=true;lb.querySelector('img').src=IM+t.dataset.img+'.webp';lb.querySelector('.cap').innerHTML=esc(t.dataset.t||'')+(t.dataset.s?`<small>${t.dataset.s}</small>`:'');lb.classList.add('on');return}
   if(e.target.closest('#lb')&&!e.target.matches('#lb img,.lbn'))lb.classList.remove('on');
 });
 addEventListener('keydown',e=>{if(e.key==='Escape'){lb.classList.remove('on');if(dr.classList.contains('open'))setDr(false)}else if(lb.classList.contains('on')&&lbList&&lbList.length>1){if(e.key==='ArrowLeft')lbP.click();if(e.key==='ArrowRight')lbN.click()}});
@@ -230,7 +234,7 @@ document.querySelectorAll('[data-photo]').forEach(el=>{
   const arr=(Array.isArray(raw)?raw:[raw]).map(x=>typeof x==='string'?{f:x,p:'50% 50%'}:x);
   if(!arr.length)return;
   el.classList.add('has');
-  el.insertAdjacentHTML('afterbegin',arr.map((x,k)=>`<img class="real${k===0?' on':''}" ${k===0?'src':'data-src'}="${B}img/${x.f}.webp" style="object-position:${x.p||'50% 50%'}" alt="" loading="lazy">`).join(''));
+  el.insertAdjacentHTML('afterbegin',arr.map((x,k)=>`<img class="real${k===0?' on':''}" ${k===0?'src':'data-src'}="${IM}${x.f}.webp" style="object-position:${x.p||'50% 50%'}" alt="" loading="lazy">`).join(''));
   const imgs=[...el.querySelectorAll('.real')];let idx=0;
   const need=()=>imgs.forEach(i=>{if(i.dataset.src){i.src=i.dataset.src;i.removeAttribute('data-src')}});
   if(imgs[0].complete&&imgs[0].naturalWidth)need();else{imgs[0].addEventListener('load',need,{once:true});imgs[0].addEventListener('error',need,{once:true})}
@@ -272,7 +276,7 @@ const AFISHA=[
   const list=AFISHA.filter(a=>a.img&&(!a.until||today<a.until));
   if(!list.length)return;
   const box=$('#hslides'),main=box.querySelector('.hs-main');
-  const ext=n=>/\.(jpe?g|png|webp)$/i.test(n)?B+'img/'+n:B+'img/'+n+'.webp';
+  const ext=n=>/\.(jpe?g|png|webp)$/i.test(n)?B+'img/'+n:IM+n+'.webp';
   list.forEach(a=>{box.insertAdjacentHTML('beforeend',`<div class="hs hs-af"><img class="blur" src="${ext(a.img)}" alt=""><div class="afin"><div class="pw"><img class="poster" src="${ext(a.img)}" alt="${esc(a.title||'Афиша')}"></div>${a.title?`<h2>${esc(a.title)}</h2>`:''}${a.text?`<p>${esc(a.text)}</p>`:''}${a.link?`<a class="btn btn-gold" href="${esc(a.link)}"${/^https?:/.test(a.link)?' target="_blank" rel="noopener"':''}>${esc(a.btn||'Подробнее')}</a>`:''}</div></div>`)});
   const only=list.some(a=>a.only);if(only)main.classList.add('gone'),main.classList.remove('on');
   const S=[...box.querySelectorAll('.hs:not(.gone)')];
