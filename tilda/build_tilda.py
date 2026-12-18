@@ -30,7 +30,7 @@ scripts = list(re.finditer(r'<script([^>]*)>(.*?)</script>', s, re.S))
 s_early, s_ld, s_open, s_main = scripts[0], scripts[1], scripts[2], scripts[3]
 assert 'ld+json' in s_ld.group(1) and len(s_main.group(2)) > 50000, 'структура index.html изменилась'
 js = s_main.group(2)
-js, n1 = re.subn(r'"img/\$\{', '"${B}img/${', js)
+js, n1 = re.subn(r'"img/(t/)?\$\{', lambda m: '"${B}img/' + (m.group(1) or '') + '${', js)
 js, n2 = re.subn(r"'img/'\+", "B+'img/'+", js)
 assert n1 == 3 and n2 == 4, ('ожидались 3 и 4 замены путей в скрипте, вышло', n1, n2)
 js = "const B='" + BASE + "';\n" + js

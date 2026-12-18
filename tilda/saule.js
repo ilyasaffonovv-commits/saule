@@ -122,7 +122,7 @@ const drawTabs=()=>{const T=TABS();if(!T.some(t=>t.id===cur))cur=T[0].id;$('#tab
 function lists(items){return `<div class="list">${items.map(row).join('')}</div>`}
 function row(it){
   const [n0,d0,p,img,nw]=it;const V=Array.isArray(p);const n=tr(n0),d=tr(d0);
-  const th=img?`<div class="thumb" data-img="${img}" data-t="${esc(n)}" data-s="${V?tr('от')+' '+P(Math.min(...p.map(x=>x[1]))):P(p)}"><img src="${B}img/${img}.webp" alt="${esc(n)}" loading="lazy"></div>`:'';
+  const th=img?`<div class="thumb" data-img="${img}" data-t="${esc(n)}" data-s="${V?tr('от')+' '+P(Math.min(...p.map(x=>x[1]))):P(p)}"><img src="${B}img/t/${img}.webp" alt="${esc(n)}" loading="lazy"></div>`:'';
   return `<div class="row${img?'':' noph'}">${th}<div class="nm"><h4>${n}${nw?`<span class="new">${tr('НОВИНКА')}</span>`:''}</h4>${d?`<div class="ds">${d}</div>`:''}${V?`<div class="vars">${p.map(x=>`<div class="var"><span>${tr(x[0])}</span><b>${P(x[1])}</b></div>`).join('')}</div>`:`<div class="pr">${P(p)}</div>`}</div></div>`;
 }
 function barRows(b){return `<div class="list bar">${b.rows.map(r=>{const pr=r.slice(2).map((x,i)=>x?`<span><small>${tr(b.cols[i])}</small> ${P(x)}</span>`:'').filter(Boolean).join('');return `<div class="row"><div class="nm"><h4>${tr(r[0])}</h4>${r[1]?`<div class="ds">${tr(r[1])}</div>`:''}<div class="pr">${pr}</div></div></div>`}).join('')}</div>`}
@@ -230,10 +230,12 @@ document.querySelectorAll('[data-photo]').forEach(el=>{
   const arr=(Array.isArray(raw)?raw:[raw]).map(x=>typeof x==='string'?{f:x,p:'50% 50%'}:x);
   if(!arr.length)return;
   el.classList.add('has');
-  el.insertAdjacentHTML('afterbegin',arr.map((x,k)=>`<img class="real${k===0?' on':''}" src="${B}img/${x.f}.webp" style="object-position:${x.p||'50% 50%'}" alt="" loading="lazy">`).join(''));
+  el.insertAdjacentHTML('afterbegin',arr.map((x,k)=>`<img class="real${k===0?' on':''}" ${k===0?'src':'data-src'}="${B}img/${x.f}.webp" style="object-position:${x.p||'50% 50%'}" alt="" loading="lazy">`).join(''));
   const imgs=[...el.querySelectorAll('.real')];let idx=0;
+  const need=()=>imgs.forEach(i=>{if(i.dataset.src){i.src=i.dataset.src;i.removeAttribute('data-src')}});
+  if(imgs[0].complete&&imgs[0].naturalWidth)need();else{imgs[0].addEventListener('load',need,{once:true});imgs[0].addEventListener('error',need,{once:true})}
   let pager=null;
-  const go=k=>{imgs[idx].classList.remove('on');if(pager)pager.children[idx].classList.remove('on');idx=(k+imgs.length)%imgs.length;imgs[idx].classList.add('on');if(pager)pager.children[idx].classList.add('on')};
+  const go=k=>{need();imgs[idx].classList.remove('on');if(pager)pager.children[idx].classList.remove('on');idx=(k+imgs.length)%imgs.length;imgs[idx].classList.add('on');if(pager)pager.children[idx].classList.add('on')};
   if(imgs.length>1){
     el.insertAdjacentHTML('beforeend',`<button type="button" class="hnav prev" aria-label="Предыдущее фото">‹</button><button type="button" class="hnav next" aria-label="Следующее фото">›</button><div class="hpager">${arr.map((_,k)=>`<button type="button" class="${k===0?'on':''}" aria-label="Фото ${k+1}"></button>`).join('')}</div>`);
     pager=el.querySelector('.hpager');
