@@ -2,16 +2,19 @@
 """Собирает версию сайта «Сауле» для Тильды из ../index.html.
 
 Тильда не принимает готовый сайт, поэтому:
-- стили и скрипт лежат отдельными файлами тут (saule.css, saule.js) и грузятся с GitHub Pages;
+- стили и скрипт лежат отдельными файлами тут (app.css, app.js);
+- Тильда подключает saule.css и saule.js с GitHub Pages: это крошечные загрузчики, которые тянут app.css и app.js
+  с jsDelivr. Поэтому при правке стилей или скрипта Тильду трогать не нужно;
 - картинки, логотипы и шрифты отдаёт jsDelivr (тот же репозиторий, закреплённый коммит): GitHub у части
   казахстанских провайдеров отдаёт 6-25 КБ/с, jsDelivr в разы быстрее;
 - разметка режется на три куска (block1..3.html), каждый вставляется в свой блок T123 «HTML-код»;
 - все пути к картинкам, PDF, логотипам и шрифтам становятся полными адресами.
 
-Запуск:  python tilda/build_tilda.py <номер версии>   (из корня репозитория)
-Сначала закоммитить и запушить новые картинки: сборка берёт номер последнего коммита, где менялись img, logo, fonts.
-После запуска: закоммитить и запушить tilda/, затем вставить block1..3.html в Тильду (если менялась разметка).
-Если менялись только стили или скрипт, в Тильде достаточно поднять номер ?v= в block1 и block3.
+Запуск из корня репозитория, в два шага (jsDelivr отдаёт файлы по номеру коммита, поэтому сначала коммит):
+1. Закоммитить и запушить новые картинки, если были (сборка берёт последний коммит, где менялись img, logo, fonts).
+2. python tilda/build_tilda.py   -> пишет app.css и app.js. Закоммитить и запушить их.
+3. python tilda/build_tilda.py   -> пишет загрузчики saule.css, saule.js и block1..3.html. Закоммитить и запушить.
+Новые стили и скрипт доходят до сайта сами за 10 минут. block1..3.html вставлять в Тильду, только если менялась разметка.
 """
 import io, os, re, subprocess, sys
 
@@ -77,11 +80,25 @@ def w(name, text):
     io.open(os.path.join(HERE, name), 'w', encoding='utf-8', newline='\n').write(text)
     print('%-12s %7d байт' % (name, len(text.encode('utf-8'))))
 
-w('saule.css', css + '\n' + css_guard)
-w('saule.js', js)
+w('app.css', css + '\n' + css_guard + 'html{--saule-css:1}\n')
+w('app.js', js)
+if git('status', '--porcelain', '--', 'tilda/app.css', 'tilda/app.js'):
+    print('Шаг 1 из 2: закоммить и запушь tilda/app.css и tilda/app.js, потом запусти сборку ещё раз.')
+    sys.exit(0)
+CODE = git('log', '-1', '--format=%H', '--', 'tilda/app.css', 'tilda/app.js')
+CODE_CDN = 'https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@%s/tilda/' % CODE
+# Загрузчики. GitHub у части провайдеров медленный, поэтому с него идут только эти две строчки,
+# а сами стили и скрипт (как и фото) отдаёт jsDelivr. Если jsDelivr не ответил, берём копию с GitHub.
+w('saule.css', '/* стили сайта лежат на CDN, сборка tilda/build_tilda.py */\n@import url("%sapp.css");\n' % CODE_CDN)
+w('saule.js', '/* скрипт сайта лежит на CDN, сборка tilda/build_tilda.py */\n'
+  '(function(){var C="%s",G="%stilda/",d=document;'
+  'function js(u,f){var s=d.createElement("script");s.src=u;s.onerror=f||null;d.body.appendChild(s)}'
+  'if(getComputedStyle(d.documentElement).getPropertyValue("--saule-css").trim()!=="1"){'
+  'var l=d.createElement("link");l.rel="stylesheet";l.href=G+"app.css";d.head.appendChild(l)}'
+  'js(C+"app.js",function(){js(G+"app.js")})})();\n' % (CODE_CDN, BASE))
 for i, b in enumerate(blocks, 1):
     w('block%d.html' % i, b)
-print('пути: шрифты', n_font, '| разметка', n_attr, '| скрипт', n1, '| CDN', REF[:7])
+print('пути: шрифты', n_font, '| разметка', n_attr, '| скрипт', n1, '| CDN фото', REF[:7], '| CDN код', CODE[:7])
 
 # --- локальная проверка: страница, собранная как на Тильде ---
 rec = ('<div id="rec%d" class="r t-rec" style=" " data-record-type="131">\n<!-- T123 -->\n<div class="t123">'
