@@ -4,7 +4,7 @@ if("scrollRestoration" in history)history.scrollRestoration="manual";if(!locatio
 const B='https://cdn.jsdelivr.net/gh/ilyasaffonovv-commits/saule@9edb3da70f370967b087f4de09315396ef638ecd/';const GH='https://ilyasaffonovv-commits.github.io/saule/';
 const IM=B+'img/'+(matchMedia('(max-width:700px)').matches?'m/':''),IT=B+'img/t/';
 document.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src')||'',m=s.match(/^(?:https:\/\/(?:ilyasaffonovv-commits\.github\.io\/saule|cdn\.jsdelivr\.net\/gh\/ilyasaffonovv-commits\/saule@\w+)\/)?(img\/|logo\/)(.+)$/);if(!m||/^[tm]\//.test(m[2]))return;const u=m[1]==='img/'&&/\.webp$/.test(m[2])?IM+m[2]:B+m[1]+m[2];if(u!==s)i.src=u});
-if(B)addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.src.indexOf(B)===0&&!i.dataset.fb){i.dataset.fb=1;i.src=GH+i.src.slice(B.length)}},true);
+if(B)addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.src.indexOf(B)===0&&!i.dataset.fb){i.dataset.fb=1;if(i.parentNode.tagName==='PICTURE')i.parentNode.querySelectorAll('source').forEach(x=>x.remove());i.src=GH+i.src.slice(B.length)}},true);
 const PR=v=>typeof v==='string'?v:P(v);
 const P=n=>n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₸';
 /* ---------- ДАННЫЕ МЕНЮ ---------- */

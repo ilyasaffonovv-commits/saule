@@ -52,7 +52,7 @@ n1 = len(re.findall(r'\bI[MT]\b|B\+', js))
 b0 = s.index('<body')
 b0 = s.index('>', b0) + 1
 body = s[b0:s_main.start()]
-body, n_attr = re.subn(r'((?:src|href)=")((?:img|pdf|logo)/)', lambda m: m.group(1) + (BASE if m.group(2) == 'pdf/' else CDN) + m.group(2), body)
+body, n_attr = re.subn(r'((?:src|href|srcset)=")((?:img|pdf|logo)/)', lambda m: m.group(1) + (BASE if m.group(2) == 'pdf/' else CDN) + m.group(2), body)
 assert not re.search(r'(?:src|href|srcset|poster)="(?:img|pdf|logo|fonts)/', body)
 
 i_menu = body.index('<section class="menu" id="menu">')

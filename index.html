@@ -17,7 +17,8 @@
 <link rel="icon" type="image/svg+xml" href="logo/saule-mark.svg">
 <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f4341'/%3E%3Cpath d='M32 10l5 17 17 5-17 5-5 17-5-17-17-5 17-5z' fill='%23d6b36e'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Семейный ресторан «Сауле»","telephone":"+77751585500","servesCuisine":["Казахская","Грузинская","Европейская","Гриль"],"address":{"@type":"PostalAddress","streetAddress":"ул. Дулати 65","addressLocality":"Алматы","addressCountry":"KZ"},"geo":{"@type":"GeoCoordinates","latitude":43.160327,"longitude":76.892992},"openingHours":"Mo-Su 12:00-23:00","sameAs":["https://www.instagram.com/saule.familyrest"],"image":"img/set_family.webp","logo":"logo/saule-logo.png"}</script>
-<link rel="preload" as="image" href="img/hero_chef.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero_chef.webp" media="(min-width:701px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/m/hero_chef.webp" media="(max-width:700px)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/manrope-400.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/manrope-700.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/lora-500.woff2" crossorigin>
@@ -420,6 +421,21 @@ body{overflow-x:clip}
  .intro{padding:3rem 0}
  .intro .wrap{grid-template-columns:1fr;gap:2rem}
 }
+/* низкий экран телефона: фото чуть выше и текст плотнее, чтобы строка не ложилась на лицо повара */
+@media(max-width:700px) and (max-height:840px){
+ .hbg{top:-9%;height:109%}
+ .hero .wrap.hin{padding-bottom:2.2rem}
+ .hero .hin h1{font-size:2.35rem;margin:.55rem 0 .9rem}
+ .hero .hin #open{margin-top:.7rem!important}
+}
+@media(max-width:700px) and (max-height:740px){
+ .hero .hin .eyebrow{display:none}
+ .hero .hin #open{margin-top:0!important}
+}
+@media(max-width:700px) and (max-height:620px){
+ .hbg{top:-15%;height:115%}
+ .hero .hin h1{font-size:2.1rem;margin:.45rem 0 .75rem}
+}
 .logo .lt{display:none!important}
 @media(max-width:1100px){.langbtn button{padding:.42rem .55rem}.nav-wa .tx{display:none}.nav-wa{padding:.55rem}}
 .bar-grid.one{grid-template-columns:minmax(0,720px)}.bar-grid.one h4.bt{justify-content:flex-end}
@@ -488,7 +504,7 @@ body{overflow-x:clip}
 <header class="hero" id="top">
   <div class="hslides" id="hslides">
     <div class="hs hs-main on">
-      <img class="hbg" src="img/hero_chef.webp" alt="Повар ресторана «Сауле»" width="1400" height="2100" fetchpriority="high">
+      <picture><source media="(max-width:700px)" srcset="img/m/hero_chef.webp"><img class="hbg" src="img/hero_chef.webp" alt="Повар ресторана «Сауле»" width="1400" height="2100" fetchpriority="high"></picture>
       <div class="hshade"></div>
       <div class="wrap hin">
         <div class="eyebrow" style="color:var(--gold2)">Семейный ресторан · Алматы</div>
@@ -623,7 +639,7 @@ if("scrollRestoration" in history)history.scrollRestoration="manual";if(!locatio
 const B='';const GH='https://ilyasaffonovv-commits.github.io/saule/';
 const IM=B+'img/'+(matchMedia('(max-width:700px)').matches?'m/':''),IT=B+'img/t/';
 document.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src')||'',m=s.match(/^(?:https:\/\/(?:ilyasaffonovv-commits\.github\.io\/saule|cdn\.jsdelivr\.net\/gh\/ilyasaffonovv-commits\/saule@\w+)\/)?(img\/|logo\/)(.+)$/);if(!m||/^[tm]\//.test(m[2]))return;const u=m[1]==='img/'&&/\.webp$/.test(m[2])?IM+m[2]:B+m[1]+m[2];if(u!==s)i.src=u});
-if(B)addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.src.indexOf(B)===0&&!i.dataset.fb){i.dataset.fb=1;i.src=GH+i.src.slice(B.length)}},true);
+if(B)addEventListener('error',e=>{const i=e.target;if(i&&i.tagName==='IMG'&&i.src.indexOf(B)===0&&!i.dataset.fb){i.dataset.fb=1;if(i.parentNode.tagName==='PICTURE')i.parentNode.querySelectorAll('source').forEach(x=>x.remove());i.src=GH+i.src.slice(B.length)}},true);
 const PR=v=>typeof v==='string'?v:P(v);
 const P=n=>n.toLocaleString('ru-RU').replace(/ /g,' ')+' ₸';
 /* ---------- ДАННЫЕ МЕНЮ ---------- */
